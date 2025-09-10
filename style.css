@@ -1,0 +1,147 @@
+:root {
+    --bg-color: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    --text-color: #ffffff;
+    --container-bg: rgba(0, 0, 0, 0.6);
+    --textarea-bg: #2b2b2b;
+    --border-color: #ccc;
+    --key-bg: #444;
+    --active-key-bg: #2196f3;
+  }
+  
+  body.light-mode {
+    --bg-color: linear-gradient(to right, #ffffff, #d3d3d3);
+    --text-color: #000000;
+    --container-bg: rgba(255, 255, 255, 0.8);
+    --textarea-bg: #f0f0f0;
+    --border-color: #888;
+    --key-bg: #ddd;
+    --active-key-bg: #007bff;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    background-size: cover;
+    background-attachment: fixed;
+    color: var(--text-color);
+    padding: 20px;
+    text-align: center;
+  }
+  
+  .header {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    text-align: right;
+    font-size: 16px;
+  }
+  
+  .container {
+    max-width: 900px;
+    margin: 80px auto 0 auto;
+    background-color: var(--container-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  .text-to-type {
+    font-size: 20px;
+    margin-bottom: 10px;
+    user-select: none;
+    word-wrap: break-word;
+    text-align: left;
+  }
+  
+  #displayText {
+    font-size: 20px;
+    word-wrap: break-word;
+  }
+  
+  .text-typing-area {
+    position: relative;
+    height: 30px;
+    margin-top: 10px;
+  }
+  
+  #hiddenInput {
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  .timer {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  
+  .keyboard-key {
+    display: inline-block;
+    padding: 10px;
+    margin: 5px;
+    background-color: var(--key-bg);
+    border-radius: 5px;
+    cursor: pointer;
+    color: var(--text-color);
+    transition: transform 0.1s ease;
+  }
+  
+  .keyboard-key:hover {
+    transform: scale(1.05);
+  }
+  
+  .result,
+  .accuracy,
+  .correct-words,
+  .classification,
+  .typed-output,
+  .trainer-output {
+    margin-top: 15px;
+  }
+  
+  .performance-chart {
+    margin-top: 25px;
+  }
+  
+  canvas {
+    background: #ffffff10;
+    border-radius: 10px;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  .real-time-wpm {
+    margin: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--active-key-bg);
+}
+
+#progressBar {
+    margin: 15px 0;
+}
+
+#keyInstruction {
+    font-size: 18px;
+    margin: 15px 0;
+    min-height: 27px;
+}
+
+.keyboard-key.completed {
+    border: 2px solid #4CAF50;
+}
+
+#trainerInput {
+    width: 100%;
+    height: 100px;
+    margin: 10px 0;
+    padding: 10px;
+    background-color: var(--textarea-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    resize: none;
+}

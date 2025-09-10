@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Typing Speed App</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1995/1995565.png" alt="Keyboard" width="80" />
+      <h2>Login to Typing Speed App</h2>
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" required />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required />
+        </div>
+        <button type="submit">Login</button>
+        <p class="message" id="loginMessage"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const messageEl = document.getElementById("loginMessage");
+
+      if (username.toLowerCase() === "admin" && password !== "1234") {
+        messageEl.textContent = "Incorrect password for admin.";
+        messageEl.style.color = "red";
+        return;
+      }
+
+      if (!username || !password) {
+        messageEl.textContent = "Please fill in all fields.";
+        messageEl.style.color = "red";
+        return;
+      }
+
+      localStorage.setItem("username", username);
+
+      if (username.toLowerCase() === "admin") {
+        messageEl.textContent = "Admin logged in successfully!";
+      } else {
+        messageEl.textContent = "Login successful!";
+      }
+
+      messageEl.style.color = "lime";
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

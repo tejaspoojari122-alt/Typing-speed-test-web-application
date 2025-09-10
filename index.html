@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Typing Speed Test</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body onload="initializeUser()">
+  <div class="header">
+    <div class="user-info">
+      <span id="loggedInUser"></span>
+      <span id="liveClock"></span>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Typing Speed Test</h1>
+
+    <div class="theme-toggle">
+      <button id="toggleTheme">Toggle Light/Dark Mode</button>
+    </div>
+
+    <div class="mode-selector">
+      <label for="mode">Choose Mode:</label>
+      <select id="mode">
+        <option value="speed">Typing Speed Test</option>
+        <option value="trainer">Keyboard Trainer</option>
+      </select>
+    </div>
+<!-- Add this inside the speedTestSection div, after the timer display -->
+<div class="real-time-wpm" id="realTimeWPM"></div>
+
+    <div id="speedTestSection">
+      <div class="controls">
+        <label for="timeSelect">Select Time:</label>
+        <select id="timeSelect">
+          <option value="15">15 seconds</option>
+          <option value="30">30 seconds</option>
+          <option value="60" selected>1 minute</option>
+          <option value="120">2 minutes</option>
+        </select>
+        <button id="startBtn">Start Test</button>
+        <div class="timer" id="timerDisplay">Time Left: 0s</div>
+      </div>
+
+      <div class="text-to-type" id="textToType">
+        <span id="displayText"></span>
+      </div>
+
+      <div class="text-typing-area">
+        <input type="text" id="hiddenInput" autocomplete="off" />
+      </div>
+
+      <div class="result" id="result"></div>
+      <div class="accuracy" id="accuracy"></div>
+      <div class="correct-words" id="correctWords"></div>
+      <div class="classification" id="classification"></div>
+      <div class="typed-output" id="typedOutput"></div>
+    </div>
+
+    <div id="keyboardTrainerSection" class="hidden">
+      <h2>Keyboard Trainer</h2>
+      <p>Complete each chapter below to unlock the next:</p>
+      <div id="trainerChapters"></div>
+      <p id="keyInstruction"></p>
+      <textarea id="trainerInput" disabled onpaste="return false" oncopy="return false"></textarea>
+
+      <div class="trainer-output" id="trainerStats"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
